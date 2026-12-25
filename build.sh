@@ -25,7 +25,7 @@ javac -source 11 -target 11 -cp "$ANDROID_JAR" -d "$BUILD/stubs" \
 
 echo "[2/6] Compiling module sources..."
 javac -source 11 -target 11 -cp "$ANDROID_JAR:$BUILD/stubs" -d "$BUILD/classes" \
-  "$ROOT/src/io/github/geminiperf/fontcache/FontCacheHook.java"
+  "$ROOT/src/io/github/likezhy/geminifontcache/FontCacheHook.java"
 
 echo "[3/6] Building DEX via d8..."
 mapfile -t CLASS_FILES < <(find "$BUILD/classes" -name '*.class')

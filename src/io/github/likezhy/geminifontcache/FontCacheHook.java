@@ -1,4 +1,4 @@
-package io.github.geminiperf.fontcache;
+package io.github.likezhy.geminifontcache;
 
 import android.graphics.Typeface;
 import android.graphics.fonts.FontVariationAxis;

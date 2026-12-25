@@ -50,7 +50,7 @@ if ($LASTEXITCODE -ne 0) { throw "javac stubs failed" }
 
 Write-Host "[2/6] Compiling module sources..."
 & "$JavaHome\bin\javac.exe" -source 11 -target 11 -cp "$androidJar;$build\stubs" -d "$build\classes" `
-    "$proj\src\io\github\geminiperf\fontcache\FontCacheHook.java"
+    "$proj\src\io\github\likezhy\geminifontcache\FontCacheHook.java"
 if ($LASTEXITCODE -ne 0) { throw "javac sources failed" }
 
 Write-Host "[3/6] Building DEX via d8..."
