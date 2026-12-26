@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.likezhy.geminifontcache"
-    android:versionCode="2"
-    android:versionName="1.0.1">
+    android:versionCode="3"
+    android:versionName="1.0.2">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36" />
 
     <application
         android:label="Gemini 长对话防卡顿"
+        android:description="@string/module_description"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:hasCode="true">
@@ -16,7 +17,7 @@
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="修复 Gemini 长对话滑动/回复卡顿与内存暴涨（缓存可变字体实例，仅作用于 :search 进程）" />
+            android:value="@string/module_description" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />

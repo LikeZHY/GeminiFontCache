@@ -14,21 +14,18 @@ ANDROID_JAR="$PLAT_DIR/android.jar"
 
 BUILD="$ROOT/build"
 rm -rf "$BUILD"
-mkdir -p "$BUILD/stubs" "$BUILD/classes" "$BUILD/dex" "$BUILD/res_compiled" "$BUILD/out"
+mkdir -p "$BUILD/stubs" "$BUILD/classes" "$BUILD/dex" "$BUILD/res_compiled" "$BUILD/out" "$BUILD/meta/META-INF/xposed"
 
-echo "[1/6] Compiling Xposed compile-only stubs..."
-javac -source 11 -target 11 -cp "$ANDROID_JAR" -d "$BUILD/stubs" \
-  "$ROOT/stubs/de/robv/android/xposed/XC_MethodHook.java" \
-  "$ROOT/stubs/de/robv/android/xposed/XposedBridge.java" \
-  "$ROOT/stubs/de/robv/android/xposed/IXposedHookLoadPackage.java" \
-  "$ROOT/stubs/de/robv/android/xposed/callbacks/XC_LoadPackage.java"
+echo "[1/6] Compiling Xposed & libxposed compile-only stubs..."
+mapfile -t STUB_FILES < <(find "$ROOT/stubs" -name '*.java' | sort)
+javac -source 11 -target 11 -cp "$ANDROID_JAR" -d "$BUILD/stubs" "${STUB_FILES[@]}"
 
 echo "[2/6] Compiling module sources..."
-javac -source 11 -target 11 -cp "$ANDROID_JAR:$BUILD/stubs" -d "$BUILD/classes" \
-  "$ROOT/src/io/github/likezhy/geminifontcache/FontCacheHook.java"
+mapfile -t SRC_FILES < <(find "$ROOT/src" -name '*.java' | sort)
+javac -source 11 -target 11 -cp "$ANDROID_JAR:$BUILD/stubs" -d "$BUILD/classes" "${SRC_FILES[@]}"
 
 echo "[3/6] Building DEX via d8..."
-mapfile -t CLASS_FILES < <(find "$BUILD/classes" -name '*.class')
+mapfile -t CLASS_FILES < <(find "$BUILD/classes" -name '*.class' | sort)
 "$BT_DIR/d8" --release --min-api 28 --lib "$ANDROID_JAR" --output "$BUILD/dex" "${CLASS_FILES[@]}"
 
 echo "[4/6] Linking resources via aapt2..."
@@ -40,9 +37,13 @@ echo "[4/6] Linking resources via aapt2..."
   -A "$ROOT/assets" \
   --auto-add-overlay
 
-echo "[5/6] Packaging classes.dex & zipalign..."
+echo "[5/6] Packaging classes.dex, META-INF/xposed/* & zipalign..."
 cp "$BUILD/out/unsigned.apk" "$BUILD/out/with_dex.apk"
 (cd "$BUILD/dex" && zip -0 -q "$BUILD/out/with_dex.apk" classes.dex)
+if [[ -d "$ROOT/meta/xposed" ]]; then
+  cp "$ROOT"/meta/xposed/* "$BUILD/meta/META-INF/xposed/"
+  (cd "$BUILD/meta" && zip -q -r "$BUILD/out/with_dex.apk" META-INF/xposed)
+fi
 "$BT_DIR/zipalign" -f -p 4 "$BUILD/out/with_dex.apk" "$BUILD/out/aligned.apk"
 
 echo "[6/6] Signing APK..."

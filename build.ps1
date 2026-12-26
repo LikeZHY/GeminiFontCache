@@ -40,17 +40,14 @@ $build = "$proj\build"
 if (Test-Path $build) { Remove-Item -Recurse -Force $build }
 New-Item -ItemType Directory -Force -Path "$build\stubs", "$build\classes", "$build\dex", "$build\res_compiled", "$build\out" | Out-Null
 
-Write-Host "[1/6] Compiling Xposed compile-only stubs..."
-& "$JavaHome\bin\javac.exe" -source 11 -target 11 -cp $androidJar -d "$build\stubs" `
-    "$proj\stubs\de\robv\android\xposed\XC_MethodHook.java" `
-    "$proj\stubs\de\robv\android\xposed\XposedBridge.java" `
-    "$proj\stubs\de\robv\android\xposed\IXposedHookLoadPackage.java" `
-    "$proj\stubs\de\robv\android\xposed\callbacks\XC_LoadPackage.java"
+Write-Host "[1/6] Compiling Xposed & libxposed compile-only stubs..."
+$stubFiles = Get-ChildItem -Path "$proj\stubs" -Recurse -Filter "*.java" | Select-Object -ExpandProperty FullName
+& "$JavaHome\bin\javac.exe" -source 11 -target 11 -cp $androidJar -d "$build\stubs" $stubFiles
 if ($LASTEXITCODE -ne 0) { throw "javac stubs failed" }
 
 Write-Host "[2/6] Compiling module sources..."
-& "$JavaHome\bin\javac.exe" -source 11 -target 11 -cp "$androidJar;$build\stubs" -d "$build\classes" `
-    "$proj\src\io\github\likezhy\geminifontcache\FontCacheHook.java"
+$srcFiles = Get-ChildItem -Path "$proj\src" -Recurse -Filter "*.java" | Select-Object -ExpandProperty FullName
+& "$JavaHome\bin\javac.exe" -source 11 -target 11 -cp "$androidJar;$build\stubs" -d "$build\classes" $srcFiles
 if ($LASTEXITCODE -ne 0) { throw "javac sources failed" }
 
 Write-Host "[3/6] Building DEX via d8..."
@@ -64,12 +61,18 @@ if ($LASTEXITCODE -ne 0) { throw "aapt2 compile failed" }
 & "$btDir\aapt2.exe" link -o "$build\out\unsigned.apk" -I $androidJar --manifest "$proj\AndroidManifest.xml" "$build\res_compiled\res.zip" -A "$proj\assets" --auto-add-overlay
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
-Write-Host "[5/6] Packaging classes.dex & zipalign..."
+Write-Host "[5/6] Packaging classes.dex, META-INF/xposed/* & zipalign..."
 Copy-Item -Force "$build\out\unsigned.apk" "$build\out\with_dex.apk"
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::Open("$build\out\with_dex.apk", [System.IO.Compression.ZipArchiveMode]::Update)
 [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, "$build\dex\classes.dex", "classes.dex", [System.IO.Compression.CompressionLevel]::NoCompression) | Out-Null
+if (Test-Path "$proj\meta\xposed") {
+    Get-ChildItem -Path "$proj\meta\xposed" -File | ForEach-Object {
+        $entryName = "META-INF/xposed/" + $_.Name
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+}
 $zip.Dispose()
 
 & "$btDir\zipalign.exe" -f -p 4 "$build\out\with_dex.apk" "$build\out\aligned.apk"
