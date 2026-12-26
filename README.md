@@ -2,6 +2,13 @@
 
 > 极致轻量、零混淆依赖的 LSPosed 模块，解决 Android 端 Google Gemini 长对话上下滑动与流式回复严重掉帧及 Native Heap 内存暴涨问题。
 
+> [!IMPORTANT]
+> ### ⚠️ 作用域必看（请勿瞎选 App）
+> - **✅ 唯一需要勾选**：**Google**（`com.google.android.googlequicksearchbox`）——安卓端 Gemini 真正的聊天界面与渲染引擎运行在 Google 主程序的 `:search` 进程中；
+> - **❌ 不要只勾选 `Gemini`（`com.google.android.apps.bard`）**：它只是一个 5 MB 的桌面启动壳，只勾它**不会生效**；
+> - **❌ 不要勾选其他 App 或系统框架**：模块代码已硬编码限定仅在 `com.google.android.googlequicksearchbox:search` 生效，多选其他应用完全无效；
+> - 勾选完成后请**强行停止 Google App** 再重新打开 Gemini。
+
 ---
 
 ## 为什么会卡？（根因分析）
