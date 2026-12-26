@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gemini 4-point sparkle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51,30 C52.4,42.2 59.8,49.6 72,51 C59.8,52.4 52.4,59.8 51,72 C49.6,59.8 42.2,52.4 30,51 C42.2,49.6 49.6,42.2 51,30 Z" />
+    <!-- Lightning accent -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M74.4,62.2 L67.4,71.2 L72.2,71.2 L70.7,78.4 L78.6,69.2 L73.6,69.2 Z" />
+</vector>

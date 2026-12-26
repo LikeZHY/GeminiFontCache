@@ -1,8 +1,6 @@
-# GeminiFontCache
+# Gemini 长对话防卡顿
 
-> 极致轻量（~20 KB）、零混淆依赖的 LSPosed 模块，解决 Android 端 Google Gemini 长对话上下滑动与流式回复严重掉帧及 Native Heap 内存暴涨问题。
->
-> An ultra-lightweight (~20 KB), obfuscation-free LSPosed module that fixes severe long-conversation scroll/streaming jank and native heap bloat in the Google Gemini Android app.
+> 极致轻量、零混淆依赖的 LSPosed 模块，解决 Android 端 Google Gemini 长对话上下滑动与流式回复严重掉帧及 Native Heap 内存暴涨问题。
 
 ---
 
@@ -37,7 +35,7 @@ TextView.onDraw / onMeasure
 
 ## 实机前后对比（OnePlus / Android 17，同一长对话 `Views: 621`）
 
-| 指标 | 优化前 | 优化后 (`GeminiFontCache`) | 变化 |
+| 指标 | 优化前 | 优化后（本模块） | 变化 |
 | :--- | :--- | :--- | :--- |
 | **Janky frames** | `5 / 309` (`1.62%`)，初始打开 `24 / 897` (`2.68%`) | **`0 / 952` (`0.00%`)** | **清零** |
 | **Janky (legacy)** | `43 / 309` (`13.92%`) | **`3 / 952` (`0.32%`)** | **-97.7%** |
@@ -57,7 +55,7 @@ TextView.onDraw / onMeasure
 ## 安装与使用
 
 1. 前往 [Releases](https://github.com/LikeZHY/GeminiFontCache/releases) 下载最新 `GeminiFontCache-v*.apk` 并安装。
-2. 打开 **LSPosed 管理器 → 模块 → GeminiFontCache**，开启模块并确认作用域勾选了 **Google（`com.google.android.googlequicksearchbox`）**。
+2. 打开 **LSPosed 管理器 → 模块 → Gemini 长对话防卡顿**，开启模块并确认作用域勾选了 **Google（`com.google.android.googlequicksearchbox`）**。
 3. **强行停止** Google App（或重启手机），重新打开 Gemini 即可生效。
 4. 可选验证生效日志：
    ```bash

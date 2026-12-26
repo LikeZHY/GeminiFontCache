@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.likezhy.geminifontcache"
-    android:versionCode="1"
-    android:versionName="1.0.0">
+    android:versionCode="2"
+    android:versionName="1.0.1">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36" />
 
     <application
-        android:label="GeminiFontCache"
+        android:label="Gemini 长对话防卡顿"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:hasCode="true">
         <meta-data
             android:name="xposedmodule"
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="Cache Typeface.createFromTypefaceWithVariation in Gemini (:search) to eliminate long-chat scroll &amp; streaming lag" />
+            android:value="修复 Gemini 长对话滑动/回复卡顿与内存暴涨（缓存可变字体实例，仅作用于 :search 进程）" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />
